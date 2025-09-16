@@ -95,7 +95,20 @@ export async function GET(request: NextRequest) {
       ORDER BY "lastMessageTime" DESC
     `
 
-    const formattedConversations = (conversations as any[]).map(conv => ({
+    interface ConversationResult {
+      participantId: string;
+      id: string;
+      name: string | null;
+      profession: string | null;
+      specialty: string | null;
+      image: string | null;
+      lastMessageTime: Date;
+      lastMessageContent: string | null;
+      lastMessageSenderId: string | null;
+      unreadCount: string;
+    }
+
+    const formattedConversations = (conversations as ConversationResult[]).map(conv => ({
       id: conv.participantId,
       participant: {
         id: conv.id,
@@ -110,7 +123,7 @@ export async function GET(request: NextRequest) {
         createdAt: conv.lastMessageTime,
         senderId: conv.lastMessageSenderId
       } : undefined,
-      unreadCount: parseInt(conv.unreadCount) || 0
+      unreadCount: parseInt(conv.unreadCount as string) || 0
     }))
 
     // Apply search filter

@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
       id: user.id,
       userId: user.id,
       status: user.verificationStatus,
-      ...(user.verificationData as any || {}),
+      ...(user.verificationData ? JSON.parse(user.verificationData as string) : {}),
       submittedAt: user.verificationSubmittedAt?.toISOString(),
       reviewedAt: user.verificationApprovedAt?.toISOString() || user.verificationRejectedAt?.toISOString(),
       reviewedBy: user.verificationReviewedBy,
