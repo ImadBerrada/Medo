@@ -1,103 +1,143 @@
-import Image from "next/image";
+'use client'
+
+import { useSession } from 'next-auth/react'
+import Link from 'next/link'
+import { Stethoscope, Users, MessageCircle, Shield, Award, Globe } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const { data: session, status } = useSession()
+  const router = useRouter()
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    if (session) {
+      router.push('/feed')
+    }
+  }, [session, router])
+
+  if (status === 'loading') {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <div className="flex justify-center mb-8">
+              <Stethoscope className="h-20 w-20 text-blue-600" />
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+              Welcome to <span className="text-blue-600">MedOrb</span>
+            </h1>
+            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              The professional network designed exclusively for medical professionals, students, and healthcare providers. 
+              Connect, collaborate, and advance your medical career.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link 
+                href="/auth/signup" 
+                className="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors"
+              >
+                Join MedOrb Today
+              </Link>
+              <Link 
+                href="/auth/signin" 
+                className="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-50 transition-colors"
+              >
+                Sign In
+              </Link>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Built for Medical Professionals
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Connect with peers, share knowledge, and grow your professional network in the medical field.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center p-8 rounded-xl bg-blue-50 hover:bg-blue-100 transition-colors">
+              <Users className="h-16 w-16 text-blue-600 mx-auto mb-4" />
+              <h3 className="text-2xl font-semibold text-gray-900 mb-4">Professional Network</h3>
+              <p className="text-gray-600">
+                Connect with doctors, nurses, pharmacists, medical students, and other healthcare professionals worldwide.
+              </p>
+            </div>
+
+            <div className="text-center p-8 rounded-xl bg-green-50 hover:bg-green-100 transition-colors">
+              <MessageCircle className="h-16 w-16 text-green-600 mx-auto mb-4" />
+              <h3 className="text-2xl font-semibold text-gray-900 mb-4">Knowledge Sharing</h3>
+              <p className="text-gray-600">
+                Share insights, discuss cases, and learn from experienced professionals in your field.
+              </p>
+            </div>
+
+            <div className="text-center p-8 rounded-xl bg-purple-50 hover:bg-purple-100 transition-colors">
+              <Shield className="h-16 w-16 text-purple-600 mx-auto mb-4" />
+              <h3 className="text-2xl font-semibold text-gray-900 mb-4">Verified Professionals</h3>
+              <p className="text-gray-600">
+                Connect with confidence knowing all members are verified medical professionals and students.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div>
+              <Award className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+              <div className="text-4xl font-bold text-gray-900 mb-2">10K+</div>
+              <div className="text-gray-600">Medical Professionals</div>
+            </div>
+            <div>
+              <Globe className="h-12 w-12 text-green-600 mx-auto mb-4" />
+              <div className="text-4xl font-bold text-gray-900 mb-2">50+</div>
+              <div className="text-gray-600">Countries</div>
+            </div>
+            <div>
+              <Users className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+              <div className="text-4xl font-bold text-gray-900 mb-2">25+</div>
+              <div className="text-gray-600">Medical Specialties</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-blue-600">
+        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-white mb-6">
+            Ready to Join the Medical Community?
+          </h2>
+          <p className="text-xl text-blue-100 mb-8">
+            Start connecting with medical professionals and advance your career today.
+          </p>
+          <Link 
+            href="/auth/signup" 
+            className="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors inline-block"
+          >
+            Get Started Now
+          </Link>
+        </div>
+      </section>
     </div>
-  );
+  )
 }
